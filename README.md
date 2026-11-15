@@ -24,13 +24,9 @@
   </br> 
   -->
 
- <a href="[[https://github.com/anuraghazra/github-readme-stats](https://github-readme-stats.vercel.app/api?username=VarunMUSHAm&show_icons=true&theme=radical)](https://github-readme-stats.zohan.tech/api?username=VarunMusham&show_icons=true&locale=en&theme=tokyonight)">
-    <img src=https://github-readme-stats.vercel.app/api?username=VarunMUSHAm&&theme=tokyonight&&hide_border=true&card_width=495>
-  </a>
-
     
 </p>
-I'm Varun, a 4th-year undergraduate student majoring in Electrical and Computer Engineering at Shiv Nadar University.
+I'm Varun, a ECE graduate researching on FPGAs, TLM modelling, AI Accelerators and HPCs.
 
 ## A Little More About Me
 I'm passionate about technology and innovation, constantly exploring how to integrate my interests in embedded systems, digital signal processing, and machine learning to create impactful solutions. When I'm not diving deep into code and circuits, you might find me experimenting with new projects or learning about the latest tech trends.
