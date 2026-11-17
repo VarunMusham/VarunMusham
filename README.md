@@ -10,10 +10,9 @@
 <p align="center">
   </br>
   
-  <a href="[https://git.io/streak-stats](https://streak-stats.demolab.com/?user=VarunMusham&&theme=tokyonight&&hide_border=true&card_width=495)">
-    <img src=https://streak-stats.demolab.com/?user=VarunMusham&&theme=tokyonight&&hide_border=true&card_width=495>
-  </a>
-   
+<div align="center">
+  <img src="https://ghstats.dev/api/card?username=VarunMusham&border_radius=6&hide=prs%2Cissues%2Cactive_day%2Crepos" alt="GitHub Stats Card" />
+</div>   
   </br>
   </br>
   <!--
