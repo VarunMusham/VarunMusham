@@ -11,22 +11,18 @@
   "now": [
     {
       "title": "Edge AI on FPGAs",
-      "color": "#bc8cff",
       "description": "Compact, adaptive machine-learning accelerators for low-power edge devices."
     },
     {
       "title": "Reliable AI hardware",
-      "color": "#ff7b72",
       "description": "Neural-network accelerators that tolerate hardware faults at modest cost."
     },
     {
       "title": "Encrypted computing",
-      "color": "#f778ba",
       "description": "FPGA acceleration for computing directly on encrypted data."
     },
     {
       "title": "Modelling and tools",
-      "color": "#58a6ff",
       "description": "Performance modelling, virtual platforms and simulators for chip design."
     }
   ],
@@ -78,37 +74,37 @@
     {
       "group": "HARDWARE",
       "items": [
-        ["Verilog", "#b2b7f8"],
-        ["SystemVerilog", "#dae1c2"],
-        ["SystemC", "#58a6ff"],
-        ["TLM", "#39c5cf"],
-        ["Verilator", "#ff7b72"],
-        ["Vivado", "#e3b341"],
-        ["STM32", "#3fb9e8"],
-        ["Arduino", "#2fbfb4"]
+        "Verilog",
+        "SystemVerilog",
+        "SystemC",
+        "TLM",
+        "Verilator",
+        "Vivado",
+        "STM32",
+        "Arduino"
       ]
     },
     {
       "group": "CODE",
       "items": [
-        ["C", "#a8b9cc"],
-        ["C++", "#f34b7d"],
-        ["Python", "#4b8bbe"],
-        ["TypeScript", "#3178c6"],
-        ["JavaScript", "#f1e05a"],
-        ["Tcl", "#e4cc98"],
-        ["Assembly", "#b58900"]
+        "C",
+        "C++",
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Tcl",
+        "Assembly"
       ]
     },
     {
       "group": "TOOLS",
       "items": [
-        ["Linux", "#f0c33c"],
-        ["Git", "#f05033"],
-        ["CMake", "#6cc644"],
-        ["React", "#61dafb"],
-        ["Node.js", "#83cd29"],
-        ["Supabase", "#3ecf8e"]
+        "Linux",
+        "Git",
+        "CMake",
+        "React",
+        "Node.js",
+        "Supabase"
       ]
     }
   ]

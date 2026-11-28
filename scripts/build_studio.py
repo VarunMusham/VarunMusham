@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the pixel-studio SVGs for the GitHub profile README.
+"""Build the pixel-studio SVGs and the tabs of the GitHub profile README.
 
 Standard library only. Needs GITHUB_TOKEN (the Actions token is enough).
 Text and projects come from profile.json; numbers and commits come from GitHub.
-Nothing is written unless every card renders, so a failed run keeps the old images.
+Nothing is written unless everything renders, so a failed run keeps the old files.
 
     GITHUB_TOKEN=$(gh auth token) python scripts/build_studio.py
 """
@@ -21,9 +21,11 @@ from pixelfont import pixel_text, text_width
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+README = ROOT / "README.md"
 PROFILE = json.loads((ROOT / "scripts" / "profile.json").read_text(encoding="utf-8"))
 
 WIDTH = 830
+TABS_START, TABS_END = "<!-- tabs:start", "<!-- tabs:end -->"
 PANEL, BORDER = "#151b23", "#2a313c"
 WHITE, BODY, MUTED, GREEN = "#f0f6fc", "#c9d1d9", "#8b949e", "#3fb950"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
@@ -388,35 +390,33 @@ def build_studio(data):
 
 # ---------------------------------------------------------------- panels
 
-def build_about():
-    height = 212
+def build_avatar():
     # Embedded because an SVG shown through <img> cannot load other files.
     picture = base64.b64encode((ROOT / "scripts" / "avatar.jpeg").read_bytes()).decode()
-    out = [panel(WIDTH, height), pixel_text(34, 26, "> ABOUT", 2, GREEN)]
-    out.append(text(34, 80, PROFILE["name"], 25, WHITE, weight=800))
-    for index, line in enumerate(PROFILE["about"]):
-        out.append(text(34, 111 + index * 23, line, 15, BODY))
-    out.append(text(34, 187, PROFILE["meta"], 12, MUTED, MONO))
-    out.append(rect(652, 34, 144, 144, "none", f'stroke="{WHITE}" stroke-width="3"'))
-    out.append(f'<image x="660" y="42" width="128" height="128" href="data:image/jpeg;base64,{picture}"/>')
-    label = f"About {PROFILE['name']}: " + " ".join(PROFILE["about"])
-    return svg(WIDTH, height, label, "".join(out))
+    body = rect(0, 0, 144, 144, PANEL) + rect(1.5, 1.5, 141, 141, "none", f'stroke="{WHITE}" stroke-width="3"')
+    body += f'<image x="8" y="8" width="128" height="128" href="data:image/jpeg;base64,{picture}"/>'
+    return svg(144, 144, PROFILE["name"], body)
 
 
-def build_now():
-    items = PROFILE["now"]
-    height = 70 + len(items) * 34
-    heading = "> CURRENTLY WORKING ON"
-    out = [panel(WIDTH, height), pixel_text(34, 26, heading, 2, GREEN)]
-    out.append(rect(34 + text_width(heading, 2) + 8, 26, 10, 14, GREEN, 'class="cursor"'))
-    for index, item in enumerate(items):
-        y = 78 + index * 34
-        out.append(rect(36, y - 9, 8, 8, item["color"]))
-        out.append(text(58, y, item["title"], 15, WHITE, weight=700))
-        out.append(text(262, y, item["description"], 14, BODY))
-    label = "Currently working on: " + " ".join(f"{item['title']}: {item['description']}" for item in items)
-    style = ".cursor{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}"
-    return svg(WIDTH, height, label, "".join(out), style)
+def build_tab(title, hint):
+    """A clickable tab header.
+
+    It has a height but no width or viewBox, so it takes the width the README gives it
+    and its text keeps one size on every screen.
+    The media queries see the width of the image itself, not of the page.
+    """
+    label = escape(title.capitalize())
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" height="44" role="img" aria-label="{label}">'
+        f"<title>{label}</title>"
+        "<style>@media (max-width:560px){.hint{display:none}}"
+        "@media (max-width:310px){.title{transform:scale(.8);transform-origin:24px 22px}}</style>"
+        + rect(0, 0, "100%", "100%", PANEL, f'rx="12" stroke="{BORDER}" stroke-width="2"')
+        + rect(1, 8, 4, 28, GREEN)
+        + f'<g class="title">{pixel_text(24, 15, f"> {title}", 2, GREEN)}</g>'
+        + text("100%", 27, hint, 13, MUTED, MONO, extra='class="hint" dx="-22" text-anchor="end"')
+        + "</svg>\n"
+    )
 
 
 def build_stats(data):
@@ -478,45 +478,24 @@ def build_card(project):
     return svg(width, height, label, "".join(out))
 
 
-def build_toolbox():
-    out, y = [], 62
-    for group in PROFILE["toolbox"]:
-        out.append(pixel_text(34, y + 7, group["group"], 2, MUTED))
-        x = 162
-        for name, colour in group["items"]:
-            chip = int(len(name) * 7.8) + 36
-            if x + chip > WIDTH - 26:
-                x, y = 162, y + 38
-            out.append(rect(x, y, chip, 28, "#1f2630", f'rx="4" stroke="{BORDER}"'))
-            out.append(rect(x + 10, y + 10, 8, 8, colour))
-            out.append(text(x + 26, y + 19, name, 13, BODY, MONO))
-            x += chip + 10
-        y += 46
-    height = y + 10
-    label = "Toolbox: " + ", ".join(name for group in PROFILE["toolbox"] for name, _ in group["items"])
-    body = panel(WIDTH, height) + pixel_text(34, 26, "> TOOLBOX", 2, GREEN) + "".join(out)
-    return svg(WIDTH, height, label, body)
-
-
 def build_activity(data):
-    height = 262
+    height = 226
     weeks = data["weeks"][-53:]
     left = (WIDTH - (len(weeks) * 14 - 3)) // 2
-    out = [panel(WIDTH, height), pixel_text(34, 26, "> ACTIVITY", 2, GREEN)]
-    out.append(text(WIDTH - 34, 39, "past 12 months", 12, MUTED, MONO, extra='text-anchor="end"'))
+    out = [panel(WIDTH, height)]
 
     previous_month, last_label = None, -3
     for column, week in enumerate(weeks):
         first = date.fromisoformat(week["contributionDays"][0]["date"])
         if first.month != previous_month:
             if column - last_label >= 3 and column < len(weeks) - 2:
-                out.append(text(left + column * 14, 68, first.strftime("%b"), 11, MUTED, MONO))
+                out.append(text(left + column * 14, 32, first.strftime("%b"), 11, MUTED, MONO))
                 last_label = column
             previous_month = first.month
         for day in week["contributionDays"]:
             row = (date.fromisoformat(day["date"]).weekday() + 1) % 7  # Sunday on top
             colour = LEVELS[day["contributionLevel"]]
-            out.append(rect(left + column * 14, 76 + row * 14, 11, 11, colour, 'rx="2"'))
+            out.append(rect(left + column * 14, 40 + row * 14, 11, 11, colour, 'rx="2"'))
 
     figures = [
         ("CURRENT STREAK", f"{data['current']} {'day' if data['current'] == 1 else 'days'}"),
@@ -525,8 +504,8 @@ def build_activity(data):
     ]
     for index, (name, value) in enumerate(figures):
         x = left + index * 260
-        out.append(text(x, 203, name, 11, MUTED, MONO, extra='letter-spacing="1.5"'))
-        out.append(text(x, 230, value, 21, WHITE, weight=800))
+        out.append(text(x, 167, name, 11, MUTED, MONO, extra='letter-spacing="1.5"'))
+        out.append(text(x, 194, value, 21, WHITE, weight=800))
     label = f"{data['total']:,} contributions in the past year; " + ", ".join(
         f"{name.lower()} {value}" for name, value in figures
     )
@@ -556,6 +535,64 @@ def build_button(contact):
     return svg(width, height, label.title(), "".join(out))
 
 
+# ---------------------------------------------------------------- README tabs
+
+def unlinked(name, attributes):
+    """An image that a click does not open: GitHub links bare images to their file, but not ones in an <a>."""
+    return f'<a name="studio-{name}"><img {attributes} /></a>'
+
+
+def tab_sections():
+    """(id, title, hint, body) for each tab. The first one starts open."""
+    about = "\n\n".join([
+        unlinked("avatar", 'src="assets/avatar.svg" width="132" align="right" alt=""'),
+        f"**{PROFILE['name']}**",
+        " ".join(PROFILE["about"]),
+        f"<sub>{escape(PROFILE['meta'])}</sub><br clear=\"all\" />",
+    ])
+    now = "\n".join(f"- **{item['title']}:** {item['description']}" for item in PROFILE["now"])
+    toolbox = "\n\n".join(
+        f"**{group['group'].capitalize()}:** " + " ".join(f"`{name}`" for name in group["items"])
+        for group in PROFILE["toolbox"]
+    )
+    picture = unlinked(
+        "activity",
+        'src="assets/activity.svg" width="830" alt="Contribution activity over the past 12 months with streaks"',
+    )
+    activity = f'<p align="center">{picture}</p>'
+    return [
+        ("about", "ABOUT", "who I am", about),
+        ("now", "CURRENTLY WORKING ON", "research and builds", now),
+        ("toolbox", "TOOLBOX", "languages and tools", toolbox),
+        ("activity", "ACTIVITY", "past 12 months", activity),
+    ]
+
+
+def tabs_markdown(sections):
+    # Tabs sharing a name close each other. A width below 100% leaves room for the arrow on the same line.
+    blocks = []
+    for index, (key, title, _, body) in enumerate(sections):
+        header = unlinked(
+            f"tab-{key}",
+            f'src="assets/tab-{key}.svg" width="93%" height="44" align="middle" alt="{title.capitalize()}"',
+        )
+        blocks.append(
+            f'<details name="studio"{" open" if index == 0 else ""}>\n'
+            f"<summary>{header}</summary>\n<br />\n\n{body}\n\n</details>"
+        )
+    return "\n\n".join(blocks)
+
+
+def update_readme(readme, tabs):
+    if readme.count(TABS_START) != 1 or readme.count(TABS_END) != 1:
+        raise RuntimeError("README.md needs exactly one pair of tabs markers")
+    start = readme.index("\n", readme.index(TABS_START)) + 1
+    end = readme.index(TABS_END)
+    if end < start:
+        raise RuntimeError("README.md tabs markers are in the wrong order")
+    return f"{readme[:start]}\n{tabs}\n\n{readme[end:]}"
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -564,19 +601,23 @@ def main():
 
     files = {
         "studio.svg": build_studio(data),
-        "about.svg": build_about(),
-        "now.svg": build_now(),
+        "avatar.svg": build_avatar(),
         "stats.svg": build_stats(data),
         "header-projects.svg": build_header("PROJECTS"),
-        "toolbox.svg": build_toolbox(),
         "activity.svg": build_activity(data),
     }
     files.update({f"card-{p['id']}.svg": build_card(p) for p in PROFILE["projects"]})
     files.update({f"btn-{c['id']}.svg": build_button(c) for c in PROFILE["contacts"]})
 
+    sections = tab_sections()
+    for key, title, hint, _ in sections:
+        files[f"tab-{key}.svg"] = build_tab(title, hint)
+    readme = update_readme(README.read_text(encoding="utf-8"), tabs_markdown(sections))
+
     ASSETS.mkdir(exist_ok=True)
     for name, content in files.items():
         (ASSETS / name).write_text(content, encoding="utf-8", newline="\n")
+    README.write_text(readme, encoding="utf-8", newline="\n")
     print(
         f"wrote {len(files)} files: {data['total']:,} contributions, best streak {data['best']}, "
         f"current {data['current']}, {data['stars']} stars, {data['repos']} public repos, "
