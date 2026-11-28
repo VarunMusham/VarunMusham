@@ -1,0 +1,115 @@
+{
+  "login": "VarunMusham",
+  "name": "Musham Varun",
+  "headline": "Software Engineer @ Cadence",
+  "about": [
+    "Software Engineer at Cadence Design Systems and an ECE graduate.",
+    "I like working close to the hardware: FPGAs, TLM modelling,",
+    "AI accelerators and high-performance computing."
+  ],
+  "meta": "Hyderabad, India  ·  Electrical & Computer Engineering, Shiv Nadar University",
+  "now": [
+    {
+      "title": "Edge AI on FPGAs",
+      "color": "#bc8cff",
+      "description": "Compact, adaptive machine-learning accelerators for low-power edge devices."
+    },
+    {
+      "title": "Reliable AI hardware",
+      "color": "#ff7b72",
+      "description": "Neural-network accelerators that tolerate hardware faults at modest cost."
+    },
+    {
+      "title": "Encrypted computing",
+      "color": "#f778ba",
+      "description": "FPGA acceleration for computing directly on encrypted data."
+    },
+    {
+      "title": "Modelling and tools",
+      "color": "#58a6ff",
+      "description": "Performance modelling, virtual platforms and simulators for chip design."
+    }
+  ],
+  "contacts": [
+    { "id": "linkedin", "label": "LINKEDIN" },
+    { "id": "website", "label": "WEBSITE" },
+    { "id": "email", "label": "EMAIL" },
+    { "id": "instagram", "label": "INSTAGRAM" }
+  ],
+  "projects": [
+    {
+      "id": "fhe",
+      "icon": "lock",
+      "color": "#f778ba",
+      "title": "FHE Accelerator",
+      "description": "Verilog accelerator for the core operations of Fully Homomorphic Encryption.",
+      "badge": "70x vs software",
+      "tag": "Verilog"
+    },
+    {
+      "id": "ml",
+      "icon": "network",
+      "color": "#bc8cff",
+      "title": "ML Accelerator",
+      "description": "Verilog accelerator for machine learning, built around parallel data flow.",
+      "badge": "500x vs software",
+      "tag": "Verilog"
+    },
+    {
+      "id": "vsoc",
+      "icon": "chip",
+      "color": "#39c5cf",
+      "title": "VSoC Platform",
+      "description": "A virtual PYNQ-Z2 that runs unmodified pynq scripts against a simulated Vivado design.",
+      "badge": "view code",
+      "tag": "Python · Tcl"
+    },
+    {
+      "id": "simplerisc",
+      "icon": "terminal",
+      "color": "#58a6ff",
+      "title": "SimpleRISC Emulator",
+      "description": "Teaching emulator reworked from an IIT Delhi original: step through code, stage by stage.",
+      "badge": "view code",
+      "tag": "Java"
+    }
+  ],
+  "toolbox": [
+    {
+      "group": "HARDWARE",
+      "items": [
+        ["Verilog", "#b2b7f8"],
+        ["SystemVerilog", "#dae1c2"],
+        ["SystemC", "#58a6ff"],
+        ["TLM", "#39c5cf"],
+        ["Verilator", "#ff7b72"],
+        ["Vivado", "#e3b341"],
+        ["STM32", "#3fb9e8"],
+        ["Arduino", "#2fbfb4"]
+      ]
+    },
+    {
+      "group": "CODE",
+      "items": [
+        ["C", "#a8b9cc"],
+        ["C++", "#f34b7d"],
+        ["Python", "#4b8bbe"],
+        ["TypeScript", "#3178c6"],
+        ["JavaScript", "#f1e05a"],
+        ["Tcl", "#e4cc98"],
+        ["Assembly", "#b58900"]
+      ]
+    },
+    {
+      "group": "TOOLS",
+      "items": [
+        ["Linux", "#f0c33c"],
+        ["Git", "#f05033"],
+        ["CMake", "#6cc644"],
+        ["React", "#61dafb"],
+        ["Node.js", "#83cd29"],
+        ["Supabase", "#3ecf8e"]
+      ]
+    }
+  ]
+}

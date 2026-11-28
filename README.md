@@ -1,51 +1,56 @@
-<h1  align="center">Hi, There <img src="https://raw.githubusercontent.com/ABSphreak/ABSphreak/master/gifs/Hi.gif" alt="Hi" width="40px"  height="40" /></h1>
-
-
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=py,javascript,nodejs,react,bash,git,vercel,arduino,supabase" />
-  </a>
+  <img src="assets/studio.svg" width="830" alt="Pixel art studio of Musham Varun, Software Engineer at Cadence, with recent commits scrolling on the monitor" />
 </p>
 
 <p align="center">
-  </br>
-  
-<div align="center">
-  <img src="https://ghstats.dev/api/card?username=VarunMusham&border_radius=6&hide=prs%2Cissues%2Cactive_day%2Crepos" alt="GitHub Stats Card" />
-</div>   
-  </br>
-  </br>
-  <!--
-  <a href="https://github.com/anuraghazra/github-readme-stats">
-    <img src=https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api/top-langs/?username=VarunMusham&hide_border=true&langs_count=5&show_icons=true&card_width=495&theme=tokyonight&hide=javascript,html,css>
- 
-  </br>
-  </br> 
-  -->
-
-    
+  <a href="https://www.linkedin.com/in/musham-varun"><img src="assets/btn-linkedin.svg" width="164" alt="LinkedIn" /></a>
+  <a href="https://mushamvarun.com"><img src="assets/btn-website.svg" width="164" alt="Website" /></a>
+  <a href="mailto:mushamvarun130@gmail.com"><img src="assets/btn-email.svg" width="164" alt="Email" /></a>
+  <a href="https://www.instagram.com/varun_musham_50/"><img src="assets/btn-instagram.svg" width="164" alt="Instagram" /></a>
 </p>
-I'm Varun, a ECE graduate researching on FPGAs, TLM modelling, AI Accelerators and HPCs.
 
-## A Little More About Me
-I'm passionate about technology and innovation, constantly exploring how to integrate my interests in embedded systems, digital signal processing, and machine learning to create impactful solutions. When I'm not diving deep into code and circuits, you might find me experimenting with new projects or learning about the latest tech trends.
+<p align="center">
+  <img src="assets/about.svg" width="830" alt="About: Software Engineer at Cadence Design Systems and ECE graduate, interested in FPGAs, TLM modelling, AI accelerators and high-performance computing" />
+</p>
 
-## How to Reach Me
-- **Email**: [mushamvarun130@gmail.com](mailto:mushamvarun130@gmail.com)
-- **Instagram**: [@varun_musham_50](https://www.instagram.com/varun_musham_50/)
+<p align="center">
+  <img src="assets/now.svg" width="830" alt="Currently working on: edge AI accelerators on FPGAs, fault-tolerant AI hardware, hardware acceleration for encrypted computing, and performance modelling and tools for chip design" />
+</p>
 
-  
-<!--
-**VarunMusham/VarunMusham** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <img src="assets/stats.svg" width="830" alt="GitHub statistics: contributions, best streak, stars and public repositories" />
+</p>
 
-Here are some ideas to get you started:
+<p align="center">
+  <img src="assets/header-projects.svg" width="830" alt="Projects" />
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  <img src="assets/card-fhe.svg" width="412" alt="FHE Accelerator: Verilog accelerator for Fully Homomorphic Encryption, 70x faster than software" />
+  <img src="assets/card-ml.svg" width="412" alt="ML Accelerator: Verilog accelerator for machine learning, 500x faster than software" />
+  <a href="https://github.com/VarunMusham/VSoC-Platform"><img src="assets/card-vsoc.svg" width="412" alt="VSoC Platform: a virtual PYNQ-Z2 that runs unmodified pynq scripts against a simulated Vivado design" /></a>
+  <a href="https://github.com/VarunMusham/SimpleRISC"><img src="assets/card-simplerisc.svg" width="412" alt="SimpleRISC Emulator: a teaching emulator reworked from an IIT Delhi original" /></a>
+</p>
+
+<p align="center">
+  <img src="assets/toolbox.svg" width="830" alt="Toolbox: Verilog, SystemVerilog, SystemC, TLM, Verilator, Vivado, STM32, Arduino, C, C++, Python, TypeScript, JavaScript, Tcl, Assembly, Linux, Git, CMake, React, Node.js, Supabase" />
+</p>
+
+<p align="center">
+  <img src="assets/activity.svg" width="830" alt="Contribution activity over the past 12 months with streaks" />
+</p>
+
+<details>
+<summary><b>Earlier projects</b></summary>
+<br />
+
+| Project | What it is |
+| --- | --- |
+| Multi-Control Robotic Arm | 6-DOF arm driven by joystick, mobile app and hand gestures |
+| [SmartPrep](https://github.com/VarunMusham/SmartPrep) ([live](https://smart-prep-v2.vercel.app/)) | MCQ practice web app for exam preparation |
+| [IoT Keypad Door Lock](https://github.com/VarunMusham/Keypad-DoorLock) | ARM Cortex-M4 lock with lockdown mode and remote unlock |
+| [TrackWheels](https://github.com/VarunMusham/TrackWheels) | ESP-based vehicle tracking system |
+| [Morse Code Decoder](https://github.com/VarunMusham/Morse-Code-Decoder-STM32) | STM32 decoder, with an [Arduino version](https://github.com/VarunMusham/Morse-Code-Decoder-Arduino) |
+| [Simon Memory Game](https://github.com/VarunMusham/Simon-Memory-Game-STM32) | The classic memory game on an STM32 board |
+
+</details>
